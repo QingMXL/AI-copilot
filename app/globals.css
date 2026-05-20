@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+/* ===== Design tokens ===== */
+:root {
+  /* Surfaces */
+  --bg-base: #0A0E16;
+  --bg-panel: #121826;
+  --bg-panel-hi: #18202F;
+  --bg-panel-active: #1E2738;
+  --bg-overlay: rgba(10, 14, 22, 0.88);
+
+  /* Borders */
+  --border-faint: rgba(255, 255, 255, 0.06);
+  --border-soft: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Text */
+  --text: #E8EAF0;
+  --text-dim: rgba(232, 234, 240, 0.62);
+  --text-muted: rgba(232, 234, 240, 0.38);
+  --text-faint: rgba(232, 234, 240, 0.22);
+
+  /* Accents */
+  --gold: #D4A04C;
+  --gold-hi: #E8B765;
+  --gold-dim: rgba(212, 160, 76, 0.40);
+  --gold-glow: rgba(212, 160, 76, 0.18);
+  --blue: #4A8BD9;
+  --blue-hi: #6BA5EE;
+  --blue-dim: rgba(74, 139, 217, 0.35);
+
+  /* Status */
+  --good: #4ADE80;
+  --good-dim: rgba(74, 222, 128, 0.18);
+  --warn: #F59E0B;
+  --warn-dim: rgba(245, 158, 11, 0.18);
+  --danger: #EF4444;
+  --danger-dim: rgba(239, 68, 68, 0.18);
+
+  /* Rarity (tier 1..4) */
+  --rarity-1: #94A3B8;
+  --rarity-2: #4ADE80;
+  --rarity-3: #4A8BD9;
+  --rarity-4: #A855F7;
+
+  /* AI advisor signature */
+  --advisor: #7DD3FC;
+  --advisor-dim: rgba(125, 211, 252, 0.18);
+
+  --background: var(--bg-base);
+  --foreground: var(--text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ===== Base body ===== */
+html, body {
+  background: var(--bg-base);
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 20% -10%, rgba(74, 139, 217, 0.06), transparent 60%),
+    radial-gradient(ellipse 900px 500px at 100% 110%, rgba(212, 160, 76, 0.05), transparent 60%),
+    linear-gradient(180deg, #0A0E16 0%, #060912 100%);
+  background-attachment: fixed;
+}
+
+/* Tabular numerals for stat-heavy UI */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Mono for codes/IDs/values */
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ===== Scrollbar ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.10) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* ===== Reusable panel utility =====
+   Sharp-cornered tactical panel with subtle gradient + crisp border.
+   Wrapped in @layer components so Tailwind utilities (.fixed/.absolute) can
+   override `position: relative` when applied to the same element. */
+@layer components {
+  .panel {
+    background: linear-gradient(180deg, var(--bg-panel) 0%, #0F1422 100%);
+    border: 1px solid var(--border-soft);
+    position: relative;
+  }
+  .panel-hi {
+    background: linear-gradient(180deg, var(--bg-panel-hi) 0%, #131B2A 100%);
+    border: 1px solid var(--border-soft);
+    position: relative;
+  }
+}
+
+/* Gold accent strip on the left edge of a panel — used to mark active/primary */
+.accent-left::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dim) 100%);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+.accent-left-blue::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--advisor) 0%, transparent 100%);
+}
+
+/* Corner tick marks for a "tactical reticle" feel */
+.ticks::before,
+.ticks::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--border-strong);
+  border-style: solid;
+  pointer-events: none;
+}
+.ticks::before {
+  top: -1px; left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.ticks::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  background: linear-gradient(180deg, var(--gold) 0%, #B8862E 100%);
+  color: #0A0E16;
+  border: 1px solid var(--gold-hi);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 0 1px rgba(212, 160, 76, 0.20),
+    0 0 20px var(--gold-glow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: filter 120ms ease, transform 80ms ease;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled {
+  background: linear-gradient(180deg, #2A2F3D 0%, #1A1F2C 100%);
+  color: var(--text-muted);
+  border-color: var(--border-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, #1E2738 0%, #131A26 100%);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  letter-spacing: 0.06em;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.30);
+  background: linear-gradient(180deg, #25304A 0%, #18202F 100%);
+}
+.btn-secondary:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border-soft);
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+.btn-ghost:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.btn-danger {
+  background: linear-gradient(180deg, #C2363A 0%, #8A2226 100%);
+  color: #FFF;
+  border: 1px solid #D45156;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.25);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.btn-danger:hover { filter: brightness(1.10); }
+
+/* ===== Section header ===== */
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+/* Diagonal "tactical" stripe pattern for empty/disabled slots */
+.stripe-empty {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.025) 0,
+    rgba(255, 255, 255, 0.025) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Subtle grid background for big map/panel areas */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Selection */
+::selection {
+  background: var(--gold-dim);
+  color: #FFF;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* ===== HUD corner brackets (4 corners) =====
+   Sharp angular brackets at panel corners — gives tactical "scope" feel. */
+.hud-corners {
+  position: relative;
+}
+.hud-corners::before,
+.hud-corners::after,
+.hud-corners > .hud-bl::before,
+.hud-corners > .hud-bl::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.hud-corners::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.hud-corners::after  { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+.hud-corners > .hud-bl::before { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+.hud-corners > .hud-bl::after  { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+.hud-corners-blue::before,
+.hud-corners-blue::after,
+.hud-corners-blue > .hud-bl::before,
+.hud-corners-blue > .hud-bl::after {
+  border-color: var(--advisor) !important;
+}
+
+/* ===== Scanline overlay (subtle CRT effect, low alpha) ===== */
+.scanlines {
+  position: relative;
+}
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.014) 0,
+    rgba(255, 255, 255, 0.014) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 1;
+}
+
+/* ===== Hex dot pattern for backdrop ===== */
+.hex-bg {
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(74, 139, 217, 0.06), transparent 35%),
+    radial-gradient(circle at 80% 75%, rgba(212, 160, 76, 0.05), transparent 35%);
+  background-color: var(--bg-base);
+}
+
+/* ===== Diagonal sci-fi cut on panels =====
+   clip-path corner notch — gives that "future tac" feel. */
+.clip-notch {
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+.clip-notch-sm {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+/* ===== Glow pulse for AI/companion presence ===== */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 1.0; transform: scale(1.06); }
+}
+.pulse-glow { animation: pulse-glow 2.4s ease-in-out infinite; }
+
+@keyframes blink-visor {
+  0%, 92%, 100% { opacity: 1; }
+  94%, 96%      { opacity: 0.2; }
+}
+.blink-visor { animation: blink-visor 4.5s ease-in-out infinite; }
+
+@keyframes ping-once {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.0); opacity: 0; }
+}
+.ping-once { animation: ping-once 1.4s ease-out forwards; }
+
+/* ===== Bar fill animation ===== */
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+.bar-fill { animation: bar-fill 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* ===== Subtle vignette to corners (post-process feel) ===== */
+.vignette::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.40) 100%);
+  z-index: 999;
+}
+
+/* ===== Typing dot indicator ===== */
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.2; }
+  30%           { opacity: 1.0; }
+}
+.typing-dot { animation: typing-dot 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }

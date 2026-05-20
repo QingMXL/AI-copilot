@@ -1,0 +1,72 @@
+{
+  "voice": "nova",
+  "speed": 1.05,
+  "model": "tts-1",
+  "generatedAt": "2026-05-17T10:16:52.599Z",
+  "scenes": [
+    {
+      "id": "intro",
+      "file": "intro.mp3"
+    },
+    {
+      "id": "player-panel",
+      "file": "player-panel.mp3"
+    },
+    {
+      "id": "inventory-panel",
+      "file": "inventory-panel.mp3"
+    },
+    {
+      "id": "briefing-zone",
+      "file": "briefing-zone.mp3"
+    },
+    {
+      "id": "select-core-map",
+      "file": "select-core-map.mp3"
+    },
+    {
+      "id": "type-intent",
+      "file": "type-intent.mp3"
+    },
+    {
+      "id": "send-and-wait",
+      "file": "send-and-wait.mp3"
+    },
+    {
+      "id": "ai-moment-1",
+      "file": "ai-moment-1.mp3"
+    },
+    {
+      "id": "click-akm",
+      "file": "click-akm.mp3"
+    },
+    {
+      "id": "pick-mp5",
+      "file": "pick-mp5.mp3"
+    },
+    {
+      "id": "ai-moment-2",
+      "file": "ai-moment-2.mp3"
+    },
+    {
+      "id": "switch-to-docks",
+      "file": "switch-to-docks.mp3"
+    },
+    {
+      "id": "select-docks",
+      "file": "select-docks.mp3"
+    },
+    {
+      "id": "send-docks",
+      "file": "send-docks.mp3"
+    },
+    {
+      "id": "ai-moment-3",
+      "file": "ai-moment-3.mp3"
+    },
+    {
+      "id": "outro",
+      "file": "outro.mp3"
+    }
+  ]
+}

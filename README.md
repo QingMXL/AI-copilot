@@ -1,10 +1,10 @@
 # Loadout Copilot · 战备副官
 
+**语言 / Language**: 中文 · [English](README.en.md)
+
 > 用 AI 重构撤离射击的战前资源管理 — 一个嵌进玩家决策路径的副官,而不是 ChatGPT 套壳。
 
 🌐 **线上演示**: <https://copilot.mxltime.xyz/>
-
-网易游戏 · 用户体验中心 · 游戏交互/体验设计师校招笔试 · **选题 4 · AI 重构资源管理场景**
 
 ## 三个 AI 时刻
 
@@ -89,6 +89,5 @@ app/
 
 ## License
 
-This is a school recruitment portfolio piece. All third-party assets used are
-either MIT-licensed or generated procedurally. The Black Tide universe is
-fictional and made for this project.
+All third-party assets used are either MIT-licensed or generated procedurally.
+The Black Tide universe is fictional and made for this project.

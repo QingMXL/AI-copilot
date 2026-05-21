@@ -2,6 +2,8 @@
 
 > 用 AI 重构撤离射击的战前资源管理 — 一个嵌进玩家决策路径的副官,而不是 ChatGPT 套壳。
 
+🌐 **线上演示**: <https://copilot.mxltime.xyz/>
+
 网易游戏 · 用户体验中心 · 游戏交互/体验设计师校招笔试 · **选题 4 · AI 重构资源管理场景**
 
 ## 三个 AI 时刻
@@ -23,7 +25,7 @@ npm install
 npm run dev
 ```
 
-打开 [http://localhost:3000](http://localhost:3000) 即可。
+打开 <https://copilot.mxltime.xyz/> 即可。本地开发环境默认在 `http://localhost:3000` 启动。
 
 **默认是 Mock 模式 —— 不需要任何 API key**。三个端点 (`/api/recommend` `/api/cost` `/api/chat`) 都返回内置模拟数据,可以演示三个 AI 时刻的完整体验。
 
